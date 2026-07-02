@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Cuenta - Medical Supplies</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .bg-medical { background-color: #2155cd !important; }
+        .btn-medical { background-color: #2155cd; color: white; border-radius: 8px; border: none; transition: background 0.3s ease; }
+        .btn-medical:hover { background-color: #1a44a5; color: white; }
+        .card-custom { border-radius: 12px; border: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-medical mb-5 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">Medical Supplies</a>
+            <span class="navbar-text text-white-50">Registro de Nuevos Usuarios</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card card-custom shadow-sm bg-white">
+                    <div class="card-body p-4">
+                        <h3 class="text-center mb-4 fw-bold text-dark" style="font-family: sans-serif;">Crear Cuenta</h3>
+                        
+                        <div th:if="${error}" class="alert alert-danger p-2 fs-6" th:text="${error}"></div>
+
+               <form th:action="@{/register}" th:object="${usuario}" method="post">
+    <div class="mb-3">
+        <label for="nombre" class="form-label text-secondary fw-semibold">Nombre</label>
+        <input type="text" th:field="*{nombre}" class="form-control" placeholder="Juan" required>
+    </div>
+    <div class="mb-3">
+        <label for="apellido" class="form-label text-secondary fw-semibold">Apellido</label>
+        <input type="text" th:field="*{apellido}" class="form-control" placeholder="Pérez" required>
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label text-secondary fw-semibold">Correo Electrónico</label>
+        <input type="email" th:field="*{email}" class="form-control" placeholder="ejemplo@correo.com" required>
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label text-secondary fw-semibold">Contraseña</label>
+        <input type="password" th:field="*{contrasena}" class="form-control" placeholder="********" required>
+    </div>
+    <button type="submit" class="btn btn-medical w-100 py-2 fw-bold shadow-sm">Registrarse</button>
+</form>
+
+                        <div class="text-center mt-4">
+                            <p class="text-muted small">¿Ya tienes una cuenta? 
+                                <a th:href="@{/login}" class="text-decoration-none fw-bold" style="color: #2155cd;">Inicia sesión aquí</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

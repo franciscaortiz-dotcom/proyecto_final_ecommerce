@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Administración</title>
+</head>
+<body>
+    <h1>Bienvenida, Administradora</h1>
+    <a href="/">Volver al inicio</a>
+    <hr>
+    
+    <h2>Lista de Productos</h2>
+    <a href="/admin/nuevo">+ Agregar nuevo producto</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th th:text="Acciones">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="producto : ${listaProductos}">
+                <td th:text="${producto.idProducto}"></td>
+                <td th:text="${producto.nombre}"></td>
+                <td th:text="${'$' + producto.precio}"></td>
+                <td th:text="${producto.nombreCategoria}"></td>
+        
+        <td>
+            <a th:href="@{/admin/editar/{id}(id=${producto.idProducto})}">Editar</a> |
+            <a th:href="@{/admin/eliminar/{id}(id=${producto.idProducto})}" 
+               onclick="return confirm('¿Estás segura de eliminar este producto?');">Eliminar</a>
+        </td>
+    </tr>
+</tbody>
+    </table>
+</body>
+</html>
